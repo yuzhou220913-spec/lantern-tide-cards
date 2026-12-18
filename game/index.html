@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — an open-hand card duel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏮</text></svg>">
+<link rel="stylesheet" href="./css/table.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-label="Lantern Tide card game">
+    <!-- night harbour backdrop, drawn entirely with CSS/SVG -->
+    <div class="sky"></div>
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+    <svg class="hills" viewBox="0 0 1280 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 Q 180 70 360 128 T 720 118 T 1080 96 T 1280 130 V220 H0 Z" fill="#12233f"/>
+      <path d="M0 185 Q 240 128 520 168 T 1280 160 V220 H0 Z" fill="#0b1830"/>
+    </svg>
+    <div class="water"></div>
+    <div class="lantern-string" id="lantern-string" aria-hidden="true"></div>
+
+    <!-- top HUD -->
+    <header id="hud">
+      <section class="panel keeper-panel" id="keeper-panel"></section>
+      <section class="match-panel" id="match-panel"></section>
+      <nav class="hud-buttons">
+        <button id="btn-help" class="round-btn" title="How to play (H)">?</button>
+        <button id="btn-mute" class="round-btn" title="Sound on/off (M)">♪</button>
+        <button id="btn-restart" class="round-btn" title="Restart match (R)">↻</button>
+      </nav>
+    </header>
+
+    <!-- opponent hand (open: both lanterns lit, nothing hidden) -->
+    <div id="keeper-hand" class="hand keeper-hand" aria-label="The Keeper's hand"></div>
+
+    <!-- centre table -->
+    <main id="table">
+      <div class="table-felt"></div>
+      <div id="trick-area">
+        <div class="trick-slot" id="slot-keeper"><span class="slot-label">Keeper</span></div>
+        <div id="versus" aria-hidden="true">✦</div>
+        <div class="trick-slot" id="slot-player"><span class="slot-label">You</span></div>
+      </div>
+      <div id="banner" role="status" aria-live="polite"></div>
+      <div id="streak-flame" class="hidden"></div>
+    </main>
+
+    <!-- player hand + controls -->
+    <footer id="player-zone">
+      <section class="panel player-panel" id="player-panel"></section>
+      <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+      <section class="controls">
+        <button id="btn-kindle" class="kindle-btn" title="Spend 2 oil: your next card gets +3 power (K)">
+          <span class="kindle-flame">🔥</span> Kindle <b>+3</b><small>cost 2 oil · K</small>
+        </button>
+        <p id="hint">Click a card, or press 1–7.</p>
+      </section>
+    </footer>
+
+    <canvas id="fx" width="1280" height="800" aria-hidden="true"></canvas>
+    <div id="floaters" aria-hidden="true"></div>
+
+    <!-- overlays -->
+    <div id="overlay" class="hidden"></div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
